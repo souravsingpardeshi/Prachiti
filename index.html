@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Girlfriend's Day 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe4f0 0%, #f3e8ff 45%, #e0f7f4 100%);
+      font-family: 'Nunito', sans-serif;
+      color: #5a3d5c;
+      overflow-x: hidden;
+      padding: 0;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.35; }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.35rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ff6b9d, #c084fc, #ff8fab);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #a78b9e;
+      letter-spacing: 1.5px;
+    }
+
+    /* Main Card */
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 28px 20px 32px;
+      box-shadow: 
+        0 12px 40px rgba(255, 107, 157, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.7);
+      text-align: center;
+      position: relative;
+    }
+
+    /* Bunny */
+    .bunny-box {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 18px;
+      background: linear-gradient(145deg, #fff0f5, #ffe4ef);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      border: 4px solid white;
+      box-shadow: 0 8px 24px rgba(255, 107, 157, 0.22);
+      position: relative;
+      animation: float 3.2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .bunny-box::after {
+      content: "♡";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 1.3rem;
+      color: #ff6b9d;
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .name {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.1rem;
+      color: #ff6b9d;
+      margin-bottom: 14px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #6b4a6e;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .message strong {
+      color: #ff6b9d;
+      font-weight: 800;
+    }
+
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+      color: #ff8fab;
+      font-size: 1.1rem;
+    }
+
+    .line span {
+      height: 1.5px;
+      width: 50px;
+      background: linear-gradient(90deg, transparent, #ff8fab, transparent);
+    }
+
+    .from {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.35rem;
+      color: #9b6b9e;
+      margin-bottom: 26px;
+    }
+
+    .from strong {
+      color: #ff6b9d;
+      font-size: 1.55rem;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: beat 1.2s ease-in-out infinite;
+      color: #ff6b9d;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.28); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+    }
+
+    /* Buttons */
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff8fab, #ff6b9d);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #c084fc, #a855f7);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #6ee7b7, #34d399);
+    }
+
+    /* Love Letter */
+    .letter {
+      display: none;
+      margin-top: 22px;
+      background: linear-gradient(145deg, #fff5f9, #faf5ff);
+      border-radius: 20px;
+      padding: 20px 18px;
+      border: 2px dashed #ff8fab;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #5a3d5c;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .letter.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter strong {
+      color: #ff6b9d;
+    }
+
+    /* Reaction emoji */
+    .reaction {
+      position: fixed;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 4.5rem;
+      z-index: 100;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reaction.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: #a78b9e;
+    }
+
+    /* Confetti dots */
+    .dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 50;
+      animation: confetti 1.4s ease-out forwards;
+    }
+
+    @keyframes confetti {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+  <div class="reaction" id="reaction"></div>
+
+  <div class="page">
+    <div class="header">
+      <h1>Happy Girlfriend's Day!</h1>
+      <p>⋆ ˚｡⋆ ♡ ⋆ ˚｡⋆</p>
+    </div>
+
+    <div class="card">
+      <div class="bunny-box">🐰</div>
+
+      <h2 class="name">Prachiti</h2>
+
+      <p class="message">
+        Hey my cutest girl 💖<br><br>
+        Today is all about <strong>you</strong> — the sweetest person who makes every day brighter.<br><br>
+        Thank you for being my girlfriend, my best friend, and my favorite human.<br><br>
+        You make my heart go doki-doki every single day ✨
+      </p>
+
+      <div class="line">
+        <span></span>
+        ♡ ♡ ♡
+        <span></span>
+      </div>
+
+      <p class="from">
+        With all my love,<br>
+        <strong>Sourav</strong>
+        <span class="heart-beat">♥</span>
+      </p>
+
+      <div class="btns">
+        <button class="btn btn-pink" onclick="showLetter()">
+          💌 Open Love Letter
+        </button>
+        <button class="btn btn-purple" onclick="react('💋')">
+          💋 Send a Kiss
+        </button>
+        <button class="btn btn-mint" onclick="react('🤗')">
+          🤗 Hug Me
+        </button>
+      </div>
+
+      <div class="letter" id="letter">
+        My dearest Prachiti,<br><br>
+        Every day with you feels soft and magical.<br><br>
+        You are my favorite person, my safe place, and the reason my heart smiles.<br><br>
+        Thank you for being my girlfriend.<br>
+        I love you more than all the stars combined ✨<br><br>
+        Forever yours,<br>
+        <strong>Sourav 🐰💕</strong>
+      </div>
+    </div>
+
+    <p class="footer">made with ♡ just for you</p>
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartsBox = document.getElementById('hearts');
+    const heartList = ['♡', '♥', '💕', '💗', '💖', '🌸', '✨'];
+
+    function makeHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = heartList[Math.floor(Math.random() * heartList.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 16) + 'px';
+      h.style.animationDuration = (9 + Math.random() * 10) + 's';
+      h.style.animationDelay = Math.random() * 3 + 's';
+      heartsBox.appendChild(h);
+      setTimeout(() => h.remove(), 20000);
+    }
+
+    for (let i = 0; i < 14; i++) setTimeout(makeHeart, i * 400);
+    setInterval(makeHeart, 1400);
+
+    // Love letter
+    function showLetter() {
+      const letter = document.getElementById('letter');
+      letter.classList.toggle('show');
+      if (letter.classList.contains('show')) {
+        burst();
+      }
+    }
+
+    // Reaction
+    function react(emoji) {
+      const r = document.getElementById('reaction');
+      r.textContent = emoji;
+      r.classList.add('show');
+      burst();
+      setTimeout(() => r.classList.remove('show'), 800);
+    }
+
+    // Soft confetti
+    function burst() {
+      const colors = ['#ff8fab', '#c084fc', '#6ee7b7', '#fbcfe8', '#ddd6fe'];
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        d.style.background = colors[Math.floor(Math.random() * colors.length)];
+        d.style.left = '50%';
+        d.style.top = '45%';
+        d.style.setProperty('--x', (Math.random() - 0.5) * 280 + 'px');
+        d.style.setProperty('--y', (Math.random() - 0.5) * 280 + 'px');
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 1400);
+      }
+    }
+  </script>
+</body>
+</html>
